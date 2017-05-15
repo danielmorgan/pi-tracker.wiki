@@ -1,30 +1,41 @@
 ```ruby
-    +----------------+
-    | user           |
-    +----------------+
-+---> id             |
-|   | name           |
-|   | email          |
-|   | password       |
-|   | remember_token |
-|   | created_at     |
-|   | modified_at    |
-|   +----------------+
-|
-|
-|   +--------------+          +--------------+         +-------------+
-|   | post         |          | routes       |         | points      |
-|   +--------------+          +--------------+         +-------------+
-|   | id           <-----+    | id           <----+    | id          |
-+---+ author_id    |     +----+ post_id      |    +----+ route_id    |
-    | title        |          | type         |         | lng         |
-    | body         |          | published_at |         | lat         |
-    | published_at |          | created_at   |         | bearing     |
-    | created_at   |          | modified_at  |         | speed       |
-    | modified_at  |          +--------------+         | altitude    |
-    +--------------+                                   | hdop        |
-                                                       | recorded_at |
-                                                       | created_at  |
-                                                       | modified_at |
-                                                       +-------------+
+                       +----------------+
+                       | user           |
+                       +----------------+
+                   +---> id             |
+                   |   | name           |
+                   |   | email          |
+                   |   | password       |
+                   |   | remember_token |
+                   |   | created_at     |
+                   |   | modified_at    |
+                   |   +----------------+
+                   |
+                   |
+                   |   +--------------+          +--------------+         +-------------+
+                   |   | post         |          | routes       |         | points      |
+                   |   +--------------+          +--------------+         +-------------+
+                   |   | id           <-----+    | id           <----+    | id          |
+                   +---+ author_id    |     +----+ post_id      |    +----+ route_id    |
+                       | title        |          | type         |         | lng         |
+                       | body         |          | published_at |         | lat         |
+                       | published_at |          | created_at   |         | bearing     |
+                       | created_at   |          | modified_at  |         | speed       |
+                       | modified_at  |          +--------------+         | altitude    |
+                       +--------------+                                   | hdop        |
+                                                                          | source      |
+                                                                          | recorded_at |
+                                                                          | created_at  |
+                                                                          | modified_at |
+                                                                          +-------------+
+
+
++----+----------+-----------+-----------+---------+-------+----------+------+---------------+----------------------+
+| id | route_id | lng       | lat       | bearing | speed | altitude | hdop | source        | recorded_at          |
++------------------------------------------------------------------------------------------------------------------+
+| 1  | 1        | 75.23901  | 18.78194  | 14      | 33    | 123      | 4    | OsmAnd        | 2017-05-15@13:37:00Z |
+| 2  | 1        | 56.19695  | -32.37926 | 277     | 3     | 22       | 7    | TestData      | null                 |
+| 3  | 1        | -12.39013 | 38.13879  | 91      | 4     | 868      | 99   | DirectionsAPI | null                 |
++----+----------+-----------+-----------+---------+-------+----------+------+---------------+----------------------+
+
 ```
